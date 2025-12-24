@@ -11,6 +11,7 @@ windows:
         - waitForCfsGazebo;sleep 1;bash ./generate_gazebo_bridge_yaml.sh $NUM_ROBOTS; ros2 launch icuas26_competition system_launch.py
         - waitForCfsGazebo;sleep 3;ros2 launch icuas26_competition aruco_recognition.launch.py
         - waitForCfsGazebo;sleep 6;ros2 launch icuas26_competition octomap_server.launch.py
+        - waitForCfsGazebo;sleep 10;ros2 run icuas26_competition aruco_initial_submission.py
   - topic_pane:
       layout: tiled
       panes:
