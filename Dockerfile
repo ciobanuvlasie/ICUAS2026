@@ -1,6 +1,5 @@
 # Ubuntu 22.04
 FROM ubuntu:jammy
-
 ENV LANG=C.UTF-8
 ENV LC_AL=C.UTF-8
 ENV ROS2_DISTRO=humble
@@ -175,7 +174,9 @@ RUN rm $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/CMakeLists.txt
 COPY to_copy/CMakeLists.txt $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/
 COPY to_copy/AttitudeSetpoint.msg $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/msg/
 
-
+COPY startup/session.yml $HOME/ros2_ws/src/icuas26_competition/startup/session.yml
+COPY scripts/aruco_initial_submission.py $HOME/ros2_ws/src/icuas26_competition/scripts/aruco_initial_submission.py
+COPY CMakeLists.txt $HOME/ros2_ws/src/icuas26_competition/CMakeLists.txt
 
 WORKDIR $HOME
 # Add alias for sourcing for ros2 and ros2 workspace
