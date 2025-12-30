@@ -174,8 +174,10 @@ RUN rm $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/CMakeLists.txt
 COPY to_copy/CMakeLists.txt $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/
 COPY to_copy/AttitudeSetpoint.msg $HOME/ros2_ws/src/crazyswarm2/crazyflie_interfaces/msg/
 
-COPY startup/session.yml $HOME/ros2_ws/src/icuas26_competition/startup/session.yml
 COPY scripts/aruco_initial_submission.py $HOME/ros2_ws/src/icuas26_competition/scripts/aruco_initial_submission.py
+RUN rm $HOME/ros2_ws/src/icuas26_competition/startup/session.yml
+COPY startup/session.yml $HOME/ros2_ws/src/icuas26_competition/startup/session.yml
+RUN rm $HOME/ros2_ws/src/icuas26_competition/CMakeLists.txt
 COPY CMakeLists.txt $HOME/ros2_ws/src/icuas26_competition/CMakeLists.txt
 
 WORKDIR $HOME
