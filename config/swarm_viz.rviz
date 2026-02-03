@@ -1,0 +1,71 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.7
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 160
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Plane Cell Count: 40
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Projected Map
+      Topic: /projected_map
+      Alpha: 0.7
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: CF1 Path
+      Topic: /cf_1/planned_path
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: CF2 Path
+      Topic: /cf_2/planned_path
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: CF3 Path
+      Topic: /cf_3/planned_path
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: CF4 Path
+      Topic: /cf_4/planned_path
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: CF5 Path
+      Topic: /cf_5/planned_path
+      Line Style: Lines
+      Line Width: 0.05
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: LOS Links
+      Topic: /swarm/los_links
+  Global Options:
+    Fixed Frame: world
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Transformation:
+    Current: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 30
+      Pitch: 1.0
+      Yaw: 3.14

@@ -31,7 +31,7 @@ install(PROGRAMS
   scripts/TransformWorld2Odom.py
   scripts/charging.py
   scripts/AGV.py
-  scripts/aruco_initial_submission.py 
+ # scripts/aruco_initial_submission.py 
   DESTINATION lib/${PROJECT_NAME}
 )
 
