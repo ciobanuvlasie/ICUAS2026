@@ -1,3 +1,143 @@
+# ICUAS26 Competition — icuas26_competition
+
+![Build Status](https://img.shields.io/badge/build-unknown-lightgrey) ![Version](https://img.shields.io/badge/version-0.0.0-blue) ![License](https://img.shields.io/badge/license-See%20LICENSE-lightgrey)
+
+Short, developer-focused README for the `icuas26_competition` ROS 2 workspace. This repository contains launch scripts, Gazebo/IGN worlds, configuration files and helper scripts used to run multi-agent research and competition scenarios (Aruco marker recognition, exploration, AGV charging, Crazyflie swarm, etc.).
+
+## What the project does
+
+- Project: `icuas26_competition` — tooling and example scenarios for the ICUAS26 competition.
+- Provides ROS 2 launch files, Gazebo/IGN worlds, configuration YAMLs and Python helper nodes to run simulation scenarios involving drones, AGVs, and marker recognition.
+
+Key capabilities:
+- Multi-agent simulation setups and spawn lists (see `launch/drone_spawn_list/`).
+- ArUco marker recognition support (`launch/aruco_recognition.launch.py`, `scripts/aruco_initial_submission.py`).
+- Exploration and coordination logic (`scripts/exploration_manager_node.py`, `scripts/swarm_astar_formation.py`).
+- AGV path and charging configuration (`config/AGV_path_*.yaml`, `config/charging_*.yaml`).
+- Gazebo worlds and marker assets in `worlds/`.
+
+## Why this project is useful
+
+- Ready-made simulation scenarios for research, testing, and competition rehearsals.
+- Combines perception (ArUco), navigation (A*), formation control and integration with Gazebo/IGN and ROS 2.
+- Config-driven: adjust YAMLs in `config/` to change scenarios without code changes.
+
+## Prerequisites
+
+- Ubuntu 22.04 (dev container used for development here). This repository targets ROS 2 Humble or later.
+- ROS 2 (Humble / Iron or newer) with `colcon` build tools installed.
+- Gazebo / Ignition (matching your ROS 2 distribution) for simulation.
+- Python 3.10+ (for helper scripts — uses `rclpy` in places).
+
+If you do not have ROS 2 set up, please follow the official ROS 2 installation instructions for your distribution.
+
+## Quickstart — build and run
+
+1. Clone the repository and open a terminal in the workspace root:
+
+```bash
+git clone <repo-url> icuas26_competition
+cd icuas26_competition
+```
+
+2. Install OS-level and ROS dependencies (example for Humble):
+
+```bash
+# Install colcon and common tools
+sudo apt update
+sudo apt install -y python3-colcon-common-extensions python3-vcstool
+```
+
+3. Build the workspace and source the install overlay:
+
+```bash
+# From the repo root (where CMakeLists.txt and package.xml are located)
+colcon build --symlink-install
+source install/setup.bash
+```
+
+4. Launch the full system or a specific component:
+
+- Launch the system (example):
+
+```bash
+ros2 launch icuas26_competition system_launch.py
+```
+
+- Launch ArUco recognition scenario:
+
+```bash
+ros2 launch icuas26_competition aruco_recognition.launch.py
+```
+
+- Start octomap / Gazebo related components (example):
+
+```bash
+ros2 launch icuas26_competition octomap_server.launch.py
+```
+
+See the `launch/` folder for additional launch files and runtime options: [launch](launch/).
+
+## Usage examples and scripts
+
+- Exploration manager node: [scripts/exploration_manager_node.py](scripts/exploration_manager_node.py)
+- AGV helper: [scripts/AGV.py](scripts/AGV.py)
+- ArUco example: [scripts/aruco_initial_submission.py](scripts/aruco_initial_submission.py)
+
+You can run Python helper scripts directly (if they are standalone) or via the provided launch files where applicable.
+
+## Configuration
+
+- All adjustable parameters are in the `config/` directory. Notable files:
+  - `AGV_path_*.yaml` — AGV route definitions
+  - `charging_*.yaml` — charging station definitions
+  - `crazyflies_mrs.yaml` — Crazyflie / swarm settings
+  - `gz_bridge.yaml` — Gazebo / Ignition bridge settings
+
+Modify these YAMLs to experiment with different scenarios.
+
+## Project layout (high level)
+
+- `launch/` — ROS 2 launch files for different scenarios and services.
+- `scripts/` — Python nodes, utilities and example scripts.
+- `config/` — YAML configuration files for agents and simulation.
+- `worlds/` — Gazebo/IGN world files and ArUco marker assets.
+- `to_copy/` — helper assets and example configs.
+
+## Where to get help
+
+- Open an issue in this repository for bugs, feature requests or questions.
+- Inspect the `launch/` and `scripts/` files for runtime examples and node names to `ros2 topic list` / `ros2 node list`.
+
+If your environment differs from the dev container (Ubuntu 22.04), mention OS, ROS 2 distro and Gazebo/IGN version when asking for help.
+
+## Contributing and Maintainers
+
+- Maintainer (from package metadata): `root` — email: root@todo.todo (see `package.xml`).
+- Contribution workflow:
+  - Fork the repository, create a topic branch, and open a Pull Request.
+  - Keep changes focused and add short README or doc notes for anything non-obvious.
+
+For formal contributing guidelines or code of conduct, add a `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` in the repository root and link them here.
+
+## Testing and development notes
+
+- Use `colcon build` to build and run `ros2` launch files to verify runtime behavior.
+- Many scripts are configured for simulation; ensure Gazebo/IGN is running when launching simulation-dependent nodes.
+
+## Files to inspect first
+
+- [launch/system_launch.py](launch/system_launch.py) — top-level launcher for the system.
+- [launch/aruco_recognition.launch.py](launch/aruco_recognition.launch.py) — ArUco detection scenario.
+- [scripts/exploration_manager_node.py](scripts/exploration_manager_node.py) — exploration manager logic.
+
+---
+
+If you'd like, I can also:
+- Add a short `CONTRIBUTING.md` with PR and branch guidelines.
+- Add CI/build badges if you provide the CI definitions or allow me to scaffold GitHub Actions.
+
+Please tell me which ROS 2 distro you target (Humble/Ion/Iron/etc.) and I will tailor the quickstart and dependency commands accordingly.
 ## Docker
 Very briefly, Docker is a tool that provides a simple and efficient way to pack everything needed for a specific application in one container. You can also look at it as a lightweight virtual machine running on your computer.
 
